@@ -7,17 +7,11 @@
         <div v-if="!isLoading" class="text-[37px]/[100%] font-bold mb-16">
           {{ day }}
         </div>
-        <div
-          v-else
-          class="shimmer bg-linear-to-r from-gray-500 via-white to-gray-500 h-37 w-1/2 rounded-lg bg-size-[200%_100%] mb-16"
-        />
+        <Shimmer v-else class="h-37 w-1/2 mb-16" />
         <div v-if="!isLoading" class="text-[22px]/[100%] font-medium mb-13">
           {{ dateString }}
         </div>
-        <div
-          v-else
-          class="shimmer bg-linear-to-r from-gray-500 via-white to-gray-500 h-22 w-1/3 rounded-lg bg-size-[200%_100%] mb-13"
-        />
+        <Shimmer v-else class="h-22 w-1/3 mb-13" />
         <div
           v-if="!isLoading"
           :title="display_name"
@@ -26,10 +20,7 @@
           <LocationIcon fill="white" class="w-27 h-27" />
           {{ cityName }}
         </div>
-        <div
-          v-else
-          class="shimmer bg-linear-to-r from-gray-500 via-white to-gray-500 h-20 w-1/4 rounded-lg bg-size-[200%_100%]"
-        />
+        <Shimmer v-else class="h-20 w-1/4" />
       </div>
       <div>
         <div v-if="!isLoading" class="text-[50px]/[100%] font-bold mb-13">
@@ -39,17 +30,11 @@
           />
           {{ degree }}
         </div>
-        <div
-          v-else
-          class="shimmer bg-linear-to-r from-gray-500 via-white to-gray-500 h-50 w-1/2 rounded-lg bg-size-[200%_100%] mb-13"
-        />
+        <Shimmer v-else class="h-50 w-1/2 mb-13" />
         <div v-if="!isLoading" class="text-[30px]/[100%] font-bold">
           {{ weatherData.ruDescription }}
         </div>
-        <div
-          v-else
-          class="shimmer bg-linear-to-r from-gray-500 via-white to-gray-500 h-30 w-1/8 rounded-lg bg-size-[200%_100%]"
-        />
+        <Shimmer v-else class="h-30 w-1/8" />
       </div>
     </div>
   </div>
@@ -58,6 +43,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 
+import { Shimmer } from "@/components";
 import { getWeatherByCode } from "@/types/weatherCode";
 import LocationIcon from "~/icons/LocationIcon.svg";
 

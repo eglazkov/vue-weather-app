@@ -40,40 +40,16 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from "vue";
+import { computed, ref, watch } from "vue";
 
-import { useWeatherStore } from "@/stores/weather";
-
-import CurrentDayCard from "@/components/CurrentDayCard.vue";
-import DaySelect from "@/components/DaySelect.vue";
-import Label from "@/components/Label.vue";
+import { CurrentDayCard, DaySelect, Label } from "@/components";
 import type { TWeatherDay } from "@/types/weather";
 import { defaultData } from "@/lib/helpers";
+import { useWeatherInit } from "@/composables/useWeatherInit";
 
-const weatherStore = useWeatherStore();
-
-onMounted(() => {
-  weatherStore
-    .getCityList(localStorage.getItem("vue-weather-app_city") || "Москва")
-    .then((resp) => {
-      if (resp?.length > 0 && resp?.[0]) {
-        weatherStore.setCity(resp?.[0]).then(() => {
-          localStorage.setItem("vue-weather-app_city", String(resp?.[0]?.name));
-          weatherStore.getWeatherData();
-        });
-      }
-    });
-});
-
+const { weatherDays, weatherStore } = useWeatherInit();
 const selectedDay = ref<string>("");
-const weatherDays = computed<TWeatherDay[]>(() => {
-  const days =
-    weatherStore.data?.length > 0
-      ? weatherStore.data
-      : Array(4).fill(defaultData);
-  selectedDay.value = days?.[0]?.id || "";
-  return days;
-});
+
 const currentWeather = computed<TWeatherDay>(
   () =>
     weatherDays.value.find((day) => day.id === selectedDay.value) ||
@@ -83,6 +59,14 @@ const currentWeather = computed<TWeatherDay>(
 const daySelect = function (id: string) {
   selectedDay.value = id;
 };
+
+watch(
+  weatherDays,
+  () => {
+    selectedDay.value = weatherDays.value?.[0]?.id || "";
+  },
+  { immediate: true },
+);
 </script>
 
 <style scoped></style>

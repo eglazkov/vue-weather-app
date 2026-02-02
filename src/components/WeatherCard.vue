@@ -14,16 +14,15 @@
     <div>{{ day }}</div>
     <div class="font-bold">{{ degree }}</div>
   </li>
-  <div
-    v-else
-    class="shimmer bg-linear-to-r from-gray-500 via-white to-gray-500 bg-size-[200%_100%] w-134 h-177 rounded-[10px]"
-  />
+  <Shimmer v-else class="w-134 h-177" />
 </template>
 
 <script setup lang="ts">
+import { computed } from "vue";
+
+import { Shimmer } from "@/components";
 import { useWeatherStore } from "@/stores/weather";
 import { getWeatherByCode } from "@/types/weatherCode";
-import { computed } from "vue";
 
 interface WeatherCardProps {
   day: string;

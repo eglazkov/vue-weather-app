@@ -17,6 +17,7 @@
         <div class="relative">
           <input
             v-if="showCityInput"
+            id="idCitySelect"
             v-model="cityInput"
             type="text"
             class="bg-[#272E37] text-[#3F4958] p-11 rounded-[10px] mr-12"
@@ -45,9 +46,9 @@
 </template>
 
 <script setup lang="ts">
-import WeatherCard from "@/components/WeatherCard.vue";
-import Button from "@/components/Button.vue";
 import { ref, watch } from "vue";
+
+import { WeatherCard, Button } from "@/components";
 import type { TCity, TWeatherDay } from "@/types/weather";
 import { useWeatherStore } from "@/stores/weather";
 import { debounce } from "@/lib/helpers";
